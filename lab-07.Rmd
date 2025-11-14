@@ -25,6 +25,11 @@ evals<-read.csv("data/evals.csv", row.names=1)
 
 ```{r viz-score}
 # add code here
+
+ggplot(evals, aes(score)) +
+  geom_bar() +
+  labs( x = "score")
+  
 ```
 
 *Add your other details and narratives here.*
@@ -33,6 +38,10 @@ evals<-read.csv("data/evals.csv", row.names=1)
 
 ```{r scatterplot}
 # add code here
+ggplot(evals, aes(bty_avg, score)) +
+  geom_point() +
+  labs( x = "average beauty", y = "score")
+
 ```
 
 *Add your narrative and other details here.*
@@ -41,16 +50,16 @@ evals<-read.csv("data/evals.csv", row.names=1)
 
 1. Fit a linear model called `score_bty_fit` to predict average professor evaluation `score` from average beauty rating (`bty_avg`). Print the regression output using `tidy()`.
 
-```{r fit-score_bty_fit, eval = FALSE}
+```{r fit-score_bty_fit}
 # remove eval = FALSE from the code chunk options after filling in the blanks
 score_bty_fit <- linear_reg() %>%
   set_engine("lm") %>%
-  fit(___ ~ ___, data = ___)
+  fit(score ~ bty_avg, data = evals)
 ```
 
-```{r tidy-score_bty_fit, eval = FALSE}
+```{r tidy-score_bty_fit}
 # remove eval = FALSE from the code chunk options after filling in the blanks
-tidy(___)
+tidy(score_bty_fit)
 ```
 
 *Add your linear model here. Don't worry too much about notation, you can use things like score-hat.*
@@ -59,6 +68,11 @@ tidy(___)
 
 ```{r viz-score_bty_fit,eval=FALSE}
 # add your plot here. Hint, you can add the regression line using geom_smooth()
+
+ggplot(evals, aes(bty_avg, score)) +
+  geom_jitter() +
+  geom_smooth(method = "lm")
+  labs( x = "average beauty", y = "score")
 ```
 
 3. Interpret the slope of the linear model in context of the data.
@@ -71,9 +85,9 @@ tidy(___)
 
 5. Determine the $R^2$ of the model and interpret it in the context of the data.
 
-```{r R2, eval = FALSE}
+```{r R2}
 # remove eval = FALSE from the code chunk options after filling in the blanks
-glance(___)$___
+glance(score_bty_fit)$r.squared
 ```
 
 *Add your interpretation here*
